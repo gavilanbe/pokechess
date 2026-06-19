@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PokéChess — Type Sumo</title>
+  <link rel="preconnect" href="https://play.pokemonshowdown.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="petals" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span>
+  </div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="title-block">
+        <h1>Poké<span class="accent">Chess</span></h1>
+        <div class="subtitle">⚔ TYPE SUMO · DOHYŌ ⚔</div>
+      </div>
+      <div class="turn" id="turn">White charges first</div>
+      <button id="reset" class="btn">↻ New Match</button>
+    </header>
+
+    <main class="layout">
+      <aside class="side-panel left">
+        <div class="panel-title">How to fight</div>
+        <ol class="rules">
+          <li>Click your Pokémon, then click an <b>adjacent</b> tile to charge.</li>
+          <li>If empty → you move. If enemy → SUMO push.</li>
+          <li>Push power = type effectiveness:
+            <div class="row"><b>2×</b> Slam 2 tiles</div>
+            <div class="row"><b>1×</b> Shove 1 tile</div>
+            <div class="row"><b>½×</b> <span class="bad">You bounce back</span></div>
+            <div class="row"><b>0×</b> No effect</div>
+          </li>
+          <li>Pushes <b>cascade</b> like billiards.</li>
+          <li>Off the ring = <span class="bad">RING-OUT (KO)</span>.</li>
+          <li>KO the enemy <b>👑 Champion</b> to win.</li>
+        </ol>
+        <div class="panel-title">Ring-out toll</div>
+        <div class="captured-block">
+          <div class="cap-side">
+            <div class="cap-label">⚪ losses</div>
+            <div class="captured" id="ko-white"></div>
+          </div>
+          <div class="cap-side">
+            <div class="cap-label">⚫ losses</div>
+            <div class="captured" id="ko-black"></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="board-wrap">
+        <div class="dohyo">
+          <div class="dohyo-ring">
+            <div class="board" id="board"></div>
+          </div>
+          <div class="dohyo-label" id="dohyo-label">— DOHYŌ —</div>
+        </div>
+      </section>
+
+      <aside class="side-panel right">
+        <div class="panel-title">Inspector</div>
+        <div class="inspector" id="inspector">
+          <div class="hint">Click a Pokémon to see its sumo profile. Hover an enemy tile to preview the push.</div>
+        </div>
+        <div class="panel-title">Battle Log</div>
+        <div class="log" id="log"></div>
+      </aside>
+    </main>
+
+    <div class="modal hidden" id="modal">
+      <div class="modal-card">
+        <div class="modal-title" id="modal-title">Victory!</div>
+        <div class="modal-body" id="modal-body"></div>
+        <button class="btn" id="modal-close">Rematch</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
